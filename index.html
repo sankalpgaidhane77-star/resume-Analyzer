@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Resume Analyzer </title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div>
+        <h1>Resume Analyzer</h1>
+        <p class="sub">Upload a resume → get an instant ATS score + skills + improvement tips.</p>
+      </div>
+      <div class="badge" title="Runs locally in your browser (no login)">Web • No login</div>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>1) Upload your resume</h2>
+
+        <div id="dropzone" class="dropzone" role="button" tabindex="0" aria-label="Upload resume by drag and drop">
+          <div class="dropzone__inner">
+            <div class="dropzone__icon">⬆️</div>
+            <div>
+              <div class="dropzone__title">Drag & drop</div>
+              <div class="dropzone__hint">or <label class="linkish" for="fileInput">browse</label></div>
+            </div>
+          </div>
+          <input id="fileInput" type="file" accept=".pdf,.docx,.txt" hidden />
+        </div>
+
+        <div class="row" style="margin-top:12px;">
+          <div class="meta">
+            <div><strong>Selected:</strong> <span id="fileName">—</span></div>
+            <div><strong>Type:</strong> <span id="fileType">—</span></div>
+            <div><strong>Size:</strong> <span id="fileSize">—</span></div>
+          </div>
+          <button id="analyzeBtn" class="btn primary" disabled>Analyze</button>
+        </div>
+
+        <div id="validation" class="alert" hidden></div>
+
+        <hr class="sep" />
+
+        <details class="details">
+          <summary>Supported parsing</summary>
+          <ul class="muted">
+            <li><strong>.txt</strong>: parsed fully in-browser</li>
+            <li><strong>.pdf / .docx</strong>: requires backend text extraction (optional). Frontend still validates and shows messages.</li>
+          </ul>
+        </details>
+      </section>
+
+      <section class="card" aria-live="polite">
+        <h2>2) Results</h2>
+
+        <div class="scoreWrap">
+          <div class="score">
+            <div class="score__gauge">
+              <div class="gauge" aria-label="ATS Score" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+                <svg width="160" height="90" viewBox="0 0 160 90" class="gauge__svg" role="img" aria-label="Gauge">
+                  <path class="gauge__track" d="M 10 80 A 70 70 0 0 1 150 80" />
+                  <path id="gaugeBar" class="gauge__bar" d="M 10 80 A 70 70 0 0 1 150 80" />
+                </svg>
+                <div class="gauge__value">
+                  <div class="gauge__num" id="scoreNum">0</div>
+                  <div class="gauge__label">ATS Score</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="score__legend">
+              <div class="legendRow red">Red (0–49)</div>
+              <div class="legendRow yellow">Yellow (50–79)</div>
+              <div class="legendRow green">Green (80–100)</div>
+            </div>
+          </div>
+
+          <div class="pillRow">
+            <span class="pill" id="missingContact">Contact: —</span>
+            <span class="pill" id="sectionsFound">Sections: —</span>
+          </div>
+        </div>
+
+        <div id="results" class="results" hidden>
+          <div class="subGrid">
+            <div>
+              <h3>Matched Skills</h3>
+              <div id="skillsByCategory" class="skills"></div>
+            </div>
+            <div>
+              <h3>Improvement Suggestions</h3>
+              <div id="suggestions" class="bullets"></div>
+            </div>
+          </div>
+
+          <div class="preview">
+            <h3>Text Preview</h3>
+            <pre id="textPreview" class="textPreview"></pre>
+          </div>
+        </div>
+
+        <div id="emptyState" class="empty">
+          <div class="empty__icon">✨</div>
+          <div>
+            <div class="empty__title">Upload a resume to begin</div>
+            <div class="empty__hint">You’ll get an instant ATS score, skills match, and actionable tips.</div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <span>Tip: For best PDF/DOCX results, plug in the optional backend endpoint.</span>
+    </footer>
+  </div>
+
+  <!-- Frontend parsing for TXT; optional backend endpoint is supported in app.js -->
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
+
